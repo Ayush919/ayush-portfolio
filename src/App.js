@@ -1,40 +1,86 @@
-import React, { useEffect } from "react";
-// import "bootstrap/dist/css/bootstrap.min.css";
-import {
-  BrowserRouter as Router,
-  useLocation,
-} from "react-router-dom";
-import withRouter from "./app/hooks/withRouter";
-import AnimatedCursor  from "./app/hooks/AnimatedCursor";
-import "./App.css";
-import RenderComponents from "./routes";
+import React, { useCallback, useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import "./styles/global.css";
+import "./styles/sections.css";
+import "./styles/work.css";
+import { LenisProvider } from "./hooks/useLenis";
+import Nav, { ScrollProgress } from "./components/Nav";
+import Hero, { Marquee } from "./components/Hero";
+import About from "./components/About";
+import Work, { Labs } from "./components/Work";
+import Stack from "./components/Stack";
+import Experience from "./components/Experience";
+import Contact, { Footer, Services } from "./components/Contact";
+import CaseStudy from "./components/CaseStudy";
+import CommandPalette from "./components/CommandPalette";
+import Cursor from "./components/Cursor";
+import { findProject } from "./data/projects";
 
-function _ScrollToTop(props) {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return props.children;
-}
-const ScrollToTop = withRouter(_ScrollToTop);
+const slugFromHash = () => {
+  const m = window.location.hash.match(/^#work\/([\w-]+)$/);
+  return m && findProject(m[1]) ? m[1] : null;
+};
 
 export default function App() {
+  const [slug, setSlug] = useState(slugFromHash);
+  const [palette, setPalette] = useState(false);
+
+  // Case studies are deep-linkable: #work/<slug>
+  useEffect(() => {
+    const sync = () => setSlug(slugFromHash());
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, []);
+
+  const open = useCallback((next) => {
+    window.history.pushState(null, "", `#work/${next}`);
+    setSlug(next);
+  }, []);
+
+  const close = useCallback(() => {
+    if (window.location.hash.startsWith("#work/")) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#work`);
+    }
+    setSlug(null);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPalette((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
-      <Router basename={process.env.PUBLIC_URL}>
-        <div className="cursor__dot">
-          <AnimatedCursor
-              innerSize={15}
-              outerSize={15}
-              color="255, 0, 119"
-              outerAlpha={0.4}
-              innerScale={0.7}
-              outerScale={5}
-          />
-        </div>
-        <ScrollToTop>
-          {/*<Headermain />*/}
-          <RenderComponents />
-        </ScrollToTop>
-      </Router>
+    <MotionConfig reducedMotion="user">
+      <LenisProvider>
+        <a className="skip" href="#about">Skip to content</a>
+        <ScrollProgress />
+        <Cursor />
+        <Nav onOpenPalette={() => setPalette(true)} />
+        <main>
+          <Hero />
+          <Marquee />
+          <About />
+          <Work onOpen={open} />
+          <Labs onOpen={open} />
+          <Stack />
+          <Experience />
+          <Services />
+          <Contact />
+        </main>
+        <Footer />
+        <CaseStudy slug={slug} onClose={close} onOpen={open} />
+        <CommandPalette open={palette} onClose={() => setPalette(false)} />
+      </LenisProvider>
+    </MotionConfig>
   );
 }
