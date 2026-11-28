@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ayush-portfolio-ayush919s-projects.vercel.app/sitemap.xml
+Sitemap: https://ayush-portfolio-kappa.vercel.app/sitemap.xml
