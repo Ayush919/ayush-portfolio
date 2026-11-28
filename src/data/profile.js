@@ -2,7 +2,7 @@
  * Single source of truth for personal details.
  * Everything here is taken from the latest resume (public/Ayush_Mathur.pdf).
  */
-export const SITE_URL = "https://ayush-portfolio-ayush919s-projects.vercel.app";
+export const SITE_URL = "https://ayush-portfolio-kappa.vercel.app";
 
 export const profile = {
   name: "Ayush Mathur",
