@@ -1,3 +1,5 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://ayush-portfolio-ayush919s-projects.vercel.app/sitemap.xml

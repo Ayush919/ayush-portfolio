@@ -1,0 +1,52 @@
+import {
+  SiReact, SiNextdotjs, SiTypescript, SiJavascript, SiNodedotjs, SiExpress,
+  SiPostgresql, SiPrisma, SiRedis, SiDocker, SiAmazonwebservices, SiAmazons3,
+  SiOpenai, SiMicrosoftazure, SiFlutter, SiFirebase, SiStripe, SiRazorpay,
+  SiSocketdotio, SiGit, SiGithub, SiAnthropic, SiHtml5, SiCss3, SiWebstorm,
+  SiIntellijidea, SiApple, SiGoogle,
+} from "react-icons/si";
+import { FiCpu, FiDatabase, FiSearch, FiLayers, FiGitBranch, FiCode, FiCloud, FiShare2 } from "react-icons/fi";
+
+/** Central registry so every chip in the site looks identical. */
+export const TECH = {
+  javascript: { name: "JavaScript", Icon: SiJavascript },
+  typescript: { name: "TypeScript", Icon: SiTypescript },
+  sql: { name: "SQL", Icon: FiDatabase },
+  html: { name: "HTML5", Icon: SiHtml5 },
+  css: { name: "CSS3", Icon: SiCss3 },
+  react: { name: "React", Icon: SiReact },
+  nextjs: { name: "Next.js", Icon: SiNextdotjs },
+  reactnative: { name: "React Native", Icon: SiReact },
+  flutter: { name: "Flutter", Icon: SiFlutter },
+  node: { name: "Node.js", Icon: SiNodedotjs },
+  express: { name: "Express", Icon: SiExpress },
+  rest: { name: "REST APIs", Icon: FiShare2 },
+  websockets: { name: "WebSockets", Icon: SiSocketdotio },
+  postgres: { name: "PostgreSQL", Icon: SiPostgresql },
+  prisma: { name: "Prisma", Icon: SiPrisma },
+  redis: { name: "Redis", Icon: SiRedis },
+  pgvector: { name: "pgvector", Icon: FiDatabase },
+  openai: { name: "OpenAI", Icon: SiOpenai },
+  azureopenai: { name: "Azure OpenAI", Icon: SiMicrosoftazure },
+  rag: { name: "RAG", Icon: FiSearch },
+  orchestration: { name: "AI Orchestration", Icon: FiCpu },
+  embeddings: { name: "Vector Embeddings", Icon: FiLayers },
+  aws: { name: "AWS", Icon: SiAmazonwebservices },
+  s3: { name: "S3", Icon: SiAmazons3 },
+  ecr: { name: "ECR", Icon: FiCloud },
+  docker: { name: "Docker", Icon: SiDocker },
+  firebase: { name: "Firebase", Icon: SiFirebase },
+  stripe: { name: "Stripe", Icon: SiStripe },
+  razorpay: { name: "Razorpay", Icon: SiRazorpay },
+  sso: { name: "Apple & Google SSO", Icon: SiApple },
+  google: { name: "Google SSO", Icon: SiGoogle },
+  microservices: { name: "Microservices", Icon: FiGitBranch },
+  git: { name: "Git", Icon: SiGit },
+  github: { name: "GitHub", Icon: SiGithub },
+  claudecode: { name: "Claude Code", Icon: SiAnthropic },
+  webstorm: { name: "WebStorm", Icon: SiWebstorm },
+  intellij: { name: "IntelliJ IDEA", Icon: SiIntellijidea },
+  vscode: { name: "VS Code", Icon: FiCode },
+};
+
+export const tech = (key) => TECH[key] || { name: key, Icon: FiCode };
